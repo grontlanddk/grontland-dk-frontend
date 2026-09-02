@@ -8,6 +8,7 @@ import * as om from "@/constants/om";
 import * as kontakt from "@/constants/kontakt";
 import * as privateC from "@/constants/privatePage";
 import * as b2b from "@/constants/b2b";
+import * as cookies from "@/constants/cookiepolitik";
 import { PROJECTS_LIST, PROJECT_CATEGORY_LABEL } from "@/constants/projects";
 
 export function homeCopy() {
@@ -117,4 +118,18 @@ const UI = {
 
 export function ui() {
   return UI;
+}
+
+export function cookiesCopy() {
+  return {
+    COOKIES_META: cookies.COOKIES_META,
+    COOKIES_HERO: cookies.COOKIES_HERO,
+    COOKIES_INTRO: cookies.COOKIES_INTRO,
+    COOKIES_CONSENT: cookies.COOKIES_CONSENT,
+    COOKIES_CATEGORIES: cookies.COOKIES_CATEGORIES,
+    COOKIES_TABLE: cookies.COOKIES_TABLE,
+    COOKIES_THIRD_PARTIES: cookies.COOKIES_THIRD_PARTIES,
+    COOKIES_BROWSER: cookies.COOKIES_BROWSER,
+    COOKIES_RIGHTS: cookies.COOKIES_RIGHTS,
+  };
 }

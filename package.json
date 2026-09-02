@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/quote/images.test.ts src/lib/quote/telegram.test.ts src/lib/sanity/webhook.test.ts"
+    "test": "node --test src/lib/quote/images.test.ts src/lib/quote/telegram.test.ts src/lib/sanity/webhook.test.ts src/lib/cookie-consent/core/bootstrap-script.test.ts src/lib/cookie-consent/core/consent-mode.test.ts src/lib/cookie-consent/core/consent-storage.test.ts"
   },
   "browserslist": [
     "chrome 111",

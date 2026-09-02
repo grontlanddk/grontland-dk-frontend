@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Manrope, Montserrat } from "next/font/google";
 import "./globals.css";
 
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ConsentBootstrap, ConsentProvider } from "@/lib/cookie-consent";
 import { getSiteSettings } from "@/lib/sanity/queries";
 import { localBusiness } from "@/lib/seo/jsonld";
 import { OG_IMAGE, SITE_META, SITE_URL } from "@/lib/seo/meta";
@@ -63,8 +65,11 @@ export default async function RootLayout({
       className={`${manrope.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-pine">
+        {/* Consent Mode default=denied must run before GTM loads. */}
+        <ConsentBootstrap />
+        <GoogleTagManager />
         <JsonLd data={localBusiness(settings)} />
-        {children}
+        <ConsentProvider>{children}</ConsentProvider>
       </body>
     </html>
   );

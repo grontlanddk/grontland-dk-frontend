@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CodeSiteIcon } from "@/components/brand/CodeSiteIcon";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui";
+import { CookieSettingsLink } from "@/lib/cookie-consent";
 import { getSiteSettings } from "@/lib/sanity/queries";
 import { homeCopy } from "@/lib/i18n/copy";
 
@@ -71,7 +72,16 @@ export async function Footer() {
         </div>
 
         <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
-          <p className="text-xs leading-4 text-white/40">{s.copyright ?? FOOTER.copyright}</p>
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <p className="text-xs leading-4 text-white/40">{s.copyright ?? FOOTER.copyright}</p>
+            <Link
+              href="/cookiepolitik"
+              className="text-sm leading-5 text-white/70 transition-colors hover:text-white"
+            >
+              {FOOTER.cookiePolicy}
+            </Link>
+            <CookieSettingsLink />
+          </div>
           <a
             href={FOOTER.credit.href}
             target="_blank"

@@ -34,8 +34,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/kontakt",
   ].map((path) => entry(path, path === "" ? 1 : 0.8, "monthly"));
 
+  // Legal page: indexable, but never a landing page — lowest priority.
+  const legal = [entry("/cookiepolitik", 0.2, "yearly")];
+
   const services = serviceSlugs.map((slug) => entry(`/ydelser/${slug}`, 0.9, "monthly"));
   const projects = projectSlugs.map((slug) => entry(`/projekter/${slug}`, 0.6, "yearly"));
 
-  return [...statics, ...services, ...projects];
+  return [...statics, ...legal, ...services, ...projects];
 }

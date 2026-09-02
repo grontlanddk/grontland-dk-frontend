@@ -36,6 +36,7 @@ export const FOOTER = {
   contactTitle: "Kontakt",
   contact: ["København og Storkøbenhavn", "CVR 45514374"] as const,
   copyright: "© Grønt Land DK",
+  cookiePolicy: "Cookiepolitik",
   credit: {
     by: "Created by",
     name: "Code-site.art",
