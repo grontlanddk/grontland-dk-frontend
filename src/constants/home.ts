@@ -11,6 +11,7 @@ export const NAV_MENU = [
   { label: "Entreprenører", href: "/entreprenorer" },
   { label: "Projekter", href: "/projekter" },
   { label: "Galleri", href: "/galleri" },
+  { label: "Beregner", href: "/beregner" },
   { label: "Om os", href: "/om-os" },
   { label: "Kontakt", href: "/kontakt" },
 ] as const;
@@ -49,6 +50,7 @@ export const FOOTER = {
     { label: "Entreprenører", href: "/entreprenorer" },
     { label: "Projekter", href: "/projekter" },
     { label: "Galleri", href: "/galleri" },
+    { label: "Beregner", href: "/beregner" },
     { label: "Om os", href: "/om-os" },
     { label: "Kontakt", href: "/kontakt" },
   ] as const,
