@@ -61,6 +61,7 @@ export default async function PrivatePage() {
           text={PRIVATE_CTA.text}
           primary={PRIVATE_CTA.primary}
           primaryModal
+          calc={{ label: "Beregn din renovering", href: "/beregner" }}
           crosslinks={PRIVATE_CTA.crosslinks}
           image={PRIVATE_CTA.image}
           textMaxWidth="max-w-[540px]"

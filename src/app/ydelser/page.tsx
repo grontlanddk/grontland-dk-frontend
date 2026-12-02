@@ -47,6 +47,7 @@ export default async function YdelserIndexPage() {
             text={page.cta.text}
             primary={page.cta.primary}
             primaryModal
+            calc={{ label: "Beregn din renovering", href: "/beregner" }}
             crosslinks={page.cta.crosslinks ?? []}
             image={page.cta.image ?? undefined}
           />

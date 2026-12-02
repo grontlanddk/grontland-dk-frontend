@@ -14,6 +14,7 @@ export async function CtaBand({
   text,
   primary,
   primaryModal = false,
+  calc,
   crosslinks = [],
   image,
   textMaxWidth = "max-w-2xl",
@@ -23,6 +24,8 @@ export async function CtaBand({
   primary: { label: string; href?: string };
   /** Primary button opens the quote modal instead of navigating (requires QuoteModalProvider). */
   primaryModal?: boolean;
+  /** Optional secondary button linking to the price calculator. */
+  calc?: { label: string; href: string };
   crosslinks?: readonly { label: string; href: string }[];
   image?: { src: string; alt: string };
   /** Tailwind max-width for the copy column. Narrow it (e.g. "max-w-[540px]")
@@ -56,6 +59,17 @@ export async function CtaBand({
             ) : (
               <Button href={primary.href} variant="leaf" size="md" className="w-full sm:w-auto">
                 {primary.label}
+              </Button>
+            )}
+            {calc && (
+              <Button
+                href={calc.href}
+                variant="outline"
+                size="md"
+                withArrow
+                className="w-full border-white/40 text-white hover:border-leaf hover:text-leaf sm:w-auto"
+              >
+                {calc.label}
               </Button>
             )}
             <Button href={phone.href} variant="white" size="md" className="w-full sm:w-auto">

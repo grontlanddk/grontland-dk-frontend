@@ -76,6 +76,7 @@ export default async function ServicePageRoute({ params }: PageProps) {
           text={t.serviceCtaText}
           primary={{ label: t.getQuote }}
           primaryModal
+          calc={{ label: "Beregn din renovering", href: "/beregner" }}
           crosslinks={[
             { label: t.allServices, href: "/ydelser" },
             { label: t.seeProjects, href: "/projekter" },

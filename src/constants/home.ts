@@ -71,7 +71,7 @@ export const HERO = {
   h1: "Renoverings- og byggefirma i København",
   sub: "Grønt Land DK hjælper private boligejere og entreprenører med renovering, facadearbejde, belægning, tømrerarbejde, murerarbejde, malerarbejde og havearbejde i København og Storkøbenhavn.",
   ctaPrimary: { label: "Få et tilbud", href: "/kontakt" },
-  ctaSecondary: { label: "Se ydelser", href: "/ydelser" },
+  ctaSecondary: { label: "Beregn din renovering", href: "/beregner" },
   // Large full-bleed image on the right side of the hero.
   image: { src: "/images/hero/hero-main.png", alt: "Anlagt have med stenbed og beplantning" },
   // Bottom-left auto image slider (3 overlapping landscape photos).
