@@ -9,6 +9,7 @@ import { Header } from "@/layouts/Header";
 import { PageHero, PageHeroSeamDecor, NumberedSteps } from "@/sections/shared";
 import { KontaktForm, KontaktAudiences } from "@/sections/kontakt";
 import { kontaktCopy } from "@/lib/i18n/copy";
+import { getSiteSettings } from "@/lib/sanity/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { KONTAKT_META } = kontaktCopy();
@@ -19,6 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
    what-happens-next steps → audience shortcuts. */
 export default async function KontaktPage() {
   const { KONTAKT_HERO, KONTAKT_STEPS } = kontaktCopy();
+  const settings = await getSiteSettings();
+  // Phone CTA from CMS so the admin controls it (label keeps the "Ring " prefix).
+  const heroCta = { label: `Ring ${settings.phone}`, href: settings.phoneHref };
   return (
     <QuoteModalProvider>
       <JsonLd data={navBreadcrumbs("da", "/kontakt")} />
@@ -30,7 +34,7 @@ export default async function KontaktPage() {
         <PageHero
           title={KONTAKT_HERO.h1}
           sub={KONTAKT_HERO.sub}
-          ctas={[{ ...KONTAKT_HERO.cta, variant: "leaf" }]}
+          ctas={[{ ...heroCta, variant: "leaf" }]}
           image={KONTAKT_HERO.image}
           decor={<PageHeroSeamDecor />}
         />
