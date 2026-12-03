@@ -12,12 +12,16 @@ export function GalleryLightbox({
   activeIndex,
   onActiveIndexChange,
   onClose,
+  onExited,
 }: {
   items: GalleryItem[];
   isOpen: boolean;
   activeIndex: number;
   onActiveIndexChange: (index: number) => void;
   onClose: () => void;
+  /* Fires after the close animation + scroll-lock release — used to restore
+     the page scroll position (see GalleryCarousel). */
+  onExited?: () => void;
 }) {
   const slides = useMemo(
     () =>
@@ -38,6 +42,7 @@ export function GalleryLightbox({
         view: ({ index }) => {
           if (index !== activeIndex) onActiveIndexChange(index);
         },
+        exited: () => onExited?.(),
       }}
       controller={{ closeOnBackdropClick: true }}
       carousel={{ imageFit: "contain" }}
