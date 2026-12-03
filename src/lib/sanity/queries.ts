@@ -38,14 +38,34 @@ export type SiteSettings = {
   copyright: string | null;
 };
 
-export function getSiteSettings(): Promise<SiteSettings> {
-  return localeFetch<SiteSettings>(
+/* Known business details — used as a fallback so the site (header, footer,
+   CTA bands, calculator) still renders when the CMS env is not configured,
+   e.g. local dev without Sanity. Mirrors the Telegram "pages still load if
+   unset" philosophy. When Sanity IS wired, the CMS values win. */
+const SITE_SETTINGS_FALLBACK: SiteSettings = {
+  phone: "91 70 01 03",
+  phoneHref: "tel:+4591700103",
+  email: "grontlanddk@gmail.com",
+  cvr: "45514374",
+  area: "København og Storkøbenhavn",
+  hours: null,
+  replyPromise: null,
+  footerBlurb: null,
+  copyright: null,
+};
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID?.trim()) {
+    return SITE_SETTINGS_FALLBACK;
+  }
+  const s = await localeFetch<SiteSettings | null>(
     `*[_id == "siteSettings"][0]{
       phone, phoneHref, email, cvr,
       "area": ${l("area")}, "hours": ${l("hours")}, "replyPromise": ${l("replyPromise")},
       "footerBlurb": ${l("footerBlurb")}, copyright
     }`,
   );
+  return s ?? SITE_SETTINGS_FALLBACK;
 }
 
 // ---------------------------------------------------------------------------

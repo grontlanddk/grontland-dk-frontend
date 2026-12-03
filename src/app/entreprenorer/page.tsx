@@ -70,6 +70,7 @@ export default async function EntreprenorerPage() {
           text={B2B_CTA.text}
           primary={B2B_CTA.primary}
           primaryModal
+          calc={{ label: "Beregn dit projekt", href: "/beregner" }}
           image={B2B_CTA.image}
           crosslinks={B2B_CTA.crosslinks}
         />

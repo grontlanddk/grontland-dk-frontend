@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Montserrat } from "next/font/google";
 import "./globals.css";
 
+import { Clarity } from "@/components/analytics/Clarity";
 import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsentBootstrap, ConsentProvider } from "@/lib/cookie-consent";
@@ -70,6 +71,7 @@ export default async function RootLayout({
         <GoogleTagManager />
         <JsonLd data={localBusiness(settings)} />
         <ConsentProvider>{children}</ConsentProvider>
+        <Clarity />
       </body>
     </html>
   );

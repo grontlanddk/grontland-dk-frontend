@@ -97,7 +97,7 @@ export function PageHero({
           <p
             className={cn(
               "max-w-[472px] border-l-2 border-pine/50 pl-5 font-light leading-[1.35] text-pine xl:text-[18px]",
-              (ctas.length > 0 || children) && "mb-9",
+              (ctas.length > 0 || trustChips.length > 0 || children) && "mb-9",
             )}
           >
             {sub}
