@@ -31,7 +31,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/projekter",
     "/galleri",
     "/beregner",
-    "/beregner-pro",
     "/om-os",
     "/kontakt",
   ].map((path) => entry(path, path === "" ? 1 : 0.8, "monthly"));

@@ -10,29 +10,98 @@ const BASE = SITE_URL;
 /** Square G mark in /public so JSON-LD URLs stay stable (app/apple-icon is hashed). */
 const LOGO = { url: "/logo.png", width: 180, height: 180 } as const;
 
-export const localBusiness = (s: SiteSettings) => ({
+/** Fallback NAP + geo (not in CMS siteSettings). */
+const ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: "Oberst Kochs Allé 21",
+  postalCode: "2770",
+  addressLocality: "Kastrup",
+  addressRegion: "Hovedstaden",
+  addressCountry: "DK",
+} as const;
+
+// TODO: confirm exact coords from Google Business Profile
+const GEO = { "@type": "GeoCoordinates", latitude: 55.629, longitude: 12.64 } as const;
+
+// TODO: add GBP + social URLs when provided
+const SAME_AS: string[] = [];
+
+export type ReviewInput = {
+  author: string;
+  rating: number;
+  text?: string;
+  date?: string;
+};
+
+export const review = (r: ReviewInput) => ({
+  "@type": "Review",
+  author: { "@type": "Person", name: r.author },
+  reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+  ...(r.text ? { reviewBody: r.text } : {}),
+  ...(r.date ? { datePublished: r.date } : {}),
+});
+
+/** Returns null unless real reviews exist — never emits a fake rating. */
+export const aggregateRating = (reviews?: readonly ReviewInput[] | null) => {
+  if (!reviews || reviews.length === 0) return null;
+  const avg = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+  return {
+    "@type": "AggregateRating",
+    ratingValue: Math.round(avg * 10) / 10,
+    reviewCount: reviews.length,
+    bestRating: 5,
+    worstRating: 1,
+  };
+};
+
+const logoObject = () => ({
+  "@type": "ImageObject",
+  url: `${BASE}${LOGO.url}`,
+  width: LOGO.width,
+  height: LOGO.height,
+});
+
+export const localBusiness = (s: SiteSettings, reviews?: readonly ReviewInput[] | null) => {
+  // TODO: populate from real Google reviews
+  const rating = aggregateRating(reviews);
+  return {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    name: "Grønt Land DK",
+    url: BASE,
+    telephone: s.phoneHref.replace("tel:", ""),
+    email: s.email,
+    vatID: `DK${s.cvr}`,
+    address: ADDRESS,
+    geo: GEO,
+    sameAs: SAME_AS,
+    areaServed: s.area,
+    openingHours: "Mo-Fr 08:00-17:00",
+    image: {
+      "@type": "ImageObject",
+      url: `${BASE}${OG_IMAGE.url}`,
+      width: OG_IMAGE.width,
+      height: OG_IMAGE.height,
+    },
+    logo: logoObject(),
+    ...(rating && reviews ? { aggregateRating: rating, review: reviews.map(review) } : {}),
+  };
+};
+
+export const organization = () => ({
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
+  "@type": "Organization",
   name: "Grønt Land DK",
   url: BASE,
-  telephone: s.phoneHref.replace("tel:", ""),
-  email: s.email,
-  vatID: `DK${s.cvr}`,
-  address: { "@type": "PostalAddress", addressLocality: "København", addressCountry: "DK" },
-  areaServed: s.area,
-  openingHours: "Mo-Fr 08:00-17:00",
-  image: {
-    "@type": "ImageObject",
-    url: `${BASE}${OG_IMAGE.url}`,
-    width: OG_IMAGE.width,
-    height: OG_IMAGE.height,
-  },
-  logo: {
-    "@type": "ImageObject",
-    url: `${BASE}${LOGO.url}`,
-    width: LOGO.width,
-    height: LOGO.height,
-  },
+  logo: logoObject(),
+  sameAs: SAME_AS,
+});
+
+export const webSite = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Grønt Land DK",
+  url: BASE,
 });
 
 /* Absolute URL (DA unprefixed). `locale` kept for call-site compatibility. */

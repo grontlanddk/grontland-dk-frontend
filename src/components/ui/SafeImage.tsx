@@ -54,7 +54,7 @@ export function SafeImage({
       {...props}
       key={resolvedUnoptimized ? "direct" : "optimized"}
       src={src}
-      alt={alt}
+      alt={alt ?? ""}
       unoptimized={resolvedUnoptimized}
       onError={(event) => {
         if (!resolvedUnoptimized) {
