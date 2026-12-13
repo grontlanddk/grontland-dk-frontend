@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { QuoteModalProvider } from "@/components/quote";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/layouts/Footer";
 import { Header } from "@/layouts/Header";
@@ -64,6 +65,13 @@ export default async function ServicePageRoute({ params }: PageProps) {
       />
       <Header />
       <main className="flex-1">
+        <Breadcrumbs
+          items={[
+            { name: homeLabel, href: "/" },
+            { name: t.servicesLabel, href: "/ydelser" },
+            { name: s.nav },
+          ]}
+        />
         <ServiceHero service={s} />
         <ServiceScope service={s} />
         <ServiceProcess service={s} />

@@ -21,7 +21,7 @@ function resolveImageUrls<T>(node: T): T {
   return node;
 }
 
-/* All CMS reads go through here: hourly time-based revalidation site-wide
+/* All CMS reads go through here: daily time-based revalidation site-wide
    plus the shared "sanity" tag, so a future webhook route can
    revalidateTag("sanity") for instant updates. */
 export async function sanityFetch<T>(
@@ -29,7 +29,7 @@ export async function sanityFetch<T>(
   params: Record<string, unknown> = {},
 ): Promise<T> {
   const result = await client.fetch<T>(query, params, {
-    next: { revalidate: 3600, tags: ["sanity"] },
+    next: { revalidate: 86400, tags: ["sanity"] },
   });
   return resolveImageUrls(result);
 }

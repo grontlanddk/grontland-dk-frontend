@@ -7,7 +7,7 @@ import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsentBootstrap, ConsentProvider } from "@/lib/cookie-consent";
 import { getSiteSettings } from "@/lib/sanity/queries";
-import { localBusiness } from "@/lib/seo/jsonld";
+import { localBusiness, organization, webSite } from "@/lib/seo/jsonld";
 import { OG_IMAGE, SITE_META, SITE_URL } from "@/lib/seo/meta";
 
 // Manrope — body + display headings (300–800 covers Light…Bold used in the design).
@@ -69,7 +69,7 @@ export default async function RootLayout({
         {/* Consent Mode default=denied must run before GTM loads. */}
         <ConsentBootstrap />
         <GoogleTagManager />
-        <JsonLd data={localBusiness(settings)} />
+        <JsonLd data={[localBusiness(settings), organization(), webSite()]} />
         <ConsentProvider>{children}</ConsentProvider>
         <Clarity />
       </body>
