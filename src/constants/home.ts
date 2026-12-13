@@ -50,6 +50,7 @@ export const FOOTER = {
     { label: "Entreprenører", href: "/entreprenorer" },
     { label: "Projekter", href: "/projekter" },
     { label: "Galleri", href: "/galleri" },
+    { label: "Områder", href: "/omraader" },
     { label: "Beregner", href: "/beregner" },
     { label: "Om os", href: "/om-os" },
     { label: "Kontakt", href: "/kontakt" },

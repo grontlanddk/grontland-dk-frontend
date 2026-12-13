@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { AREAS } from "@/lib/areas/data";
 import { getProjectSlugs, getServiceSlugs } from "@/lib/sanity/queries";
 import { SITE_URL } from "@/lib/seo/meta";
 
@@ -41,5 +42,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const services = serviceSlugs.map((slug) => entry(`/ydelser/${slug}`, 0.9, "monthly"));
   const projects = projectSlugs.map((slug) => entry(`/projekter/${slug}`, 0.6, "yearly"));
 
-  return [...statics, ...legal, ...services, ...projects];
+  const areas = [
+    entry("/omraader", 0.6, "monthly"),
+    ...AREAS.map((a) => entry(`/omraader/${a.slug}`, 0.6, "monthly")),
+  ];
+
+  return [...statics, ...legal, ...services, ...areas, ...projects];
 }
