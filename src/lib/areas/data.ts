@@ -164,6 +164,75 @@ export const AREAS: readonly Area[] = [
     ],
     neighbours: ["oesterbro", "vesterbro", "frederiksberg"],
   },
+  {
+    slug: "hellerup",
+    name: "Hellerup",
+    postcodes: "2900",
+    teaser: "Store villaer og lejligheder, hvor kvalitet, finish og diskretion vejer tungest.",
+    sub: "Anlæg, murer og tømrer til Hellerups villaer, ejerlejligheder og haver ved Strandvejen.",
+    intro:
+      "Hellerup er et af Københavns mest eftertragtede boligområder, med store villaer fra årene omkring 1900 langs Strandvejen og i kvartererne ved Hellerup Havn, samt ejerlejligheder i velholdte ejendomme. Her forventer man et resultat, der kan tåle at blive set på tæt hold. Vi arbejder stille og ordentligt, holder aftaler og afleverer rent.",
+    localHeading: "Håndværk, hvor detaljen bliver set",
+    local: [
+      "Mange huse i Hellerup er arkitekttegnede og har facader i puds, tegl eller træ med profiler og sprosser, som skal bevares i originalt udtryk. Vi arbejder med materialer og metoder, der passer til huset, og viser prøver, før noget bliver bestilt eller sat op.",
+      "Grundene er store, og haven er ofte en del af husets udtryk: indkørsel i natursten, terrasse mod syd, mure, trapper og beplantning, der skal hænge sammen. Vi planlægger anlæg og belægning samlet, så ingen del af haven ser tilføjet ud bagefter.",
+      "Mange kunder har travlt og ønsker få henvendelser. Vi giver en fast kontaktperson, en tidsplan der holder, og vi tager hensyn til naboer og de smalle villaveje, når der skal leveres materialer og stå en container.",
+    ],
+    services: [
+      { slug: "havearbejde", angle: "Anlæg og beplantning af store villahaver, med terrasser mod syd og planter, der kan klare vinden fra Øresund." },
+      { slug: "belaegningsarbejde", angle: "Indkørsler, stier og terrasser i natursten og granit, lagt med fald og dræn, så de holder." },
+      { slug: "murerarbejde", angle: "Facade, sokkel og havemure i puds og tegl, hvor mørtel og farve skal matche det eksisterende." },
+      { slug: "tomrerarbejde", angle: "Tilbygninger, vinduer og døre i træ samt terrasser og udhuse, der passer til huset." },
+      { slug: "totalentreprise", angle: "Hele projektet samlet, fra tegning til aflevering, med én ansvarlig kontakt." },
+    ],
+    neighbours: ["charlottenlund", "gentofte", "oesterbro"],
+  },
+  {
+    slug: "charlottenlund",
+    name: "Charlottenlund",
+    postcodes: "2920",
+    teaser: "Villakvarter mellem skov og kyst med store haver og højt til himlen.",
+    sub: "Haveanlæg, belægning og tømrerarbejde til villaerne ved Charlottenlund Skov og kysten.",
+    intro:
+      "Charlottenlund ligger mellem Øresund og Charlottenlund Skov. Her er villaveje med høje træer, grunde med plads til både have, terrasse og carport, og huse fra 1910'erne til 1960'erne. Haven betyder mere her end i byen, og den får lov til at fylde. Det stiller krav til både anlæg, afvanding og beplantning.",
+    localHeading: "Villaer med have tæt på skov og strand",
+    local: [
+      "Mange grunde grænser op til store træer og gamle hække. Rødder, skygge og løv sætter rammerne for, hvor man kan lægge terrasse og belægning, og hvordan jorden skal drænes. Vi ser på grunden, før vi tegner, og siger det, hvis et ønske skaber problemer i fremtiden.",
+      "Tæt på kysten og skoven er det fugtigt og blæsende, og træværk slides hurtigere, hvis det ikke er behandlet rigtigt. Vi vælger træsort, overfladebehandling og beslag efter det, og vi anbefaler komposit, hvis det giver mere mening end træ.",
+      "Mange villaer fra 1930'erne til 1960'erne skal have nye vinduer, udestue eller en udvidelse. Vi laver tilbygninger, der passer til husets linjer, og tager os af kontakten til kommunen, hvis opgaven kræver byggetilladelse.",
+    ],
+    services: [
+      { slug: "havearbejde", angle: "Nye haver og omlægning af store grunde med gamle træer, hække og skyggeforhold." },
+      { slug: "belaegningsarbejde", angle: "Terrasser, stier og indkørsler med korrekt dræn på fugtig bund tæt på skov og kyst." },
+      { slug: "tomrerarbejde", angle: "Udestuer, udvidelser, carporte og terrasser i træ eller komposit til villaer fra 1930-60'erne." },
+      { slug: "murerarbejde", angle: "Reparation af sokkel, skorsten og facade på villaer, der har stået i fugtigt kystklima." },
+      { slug: "totalentreprise", angle: "Ombygning og udvidelse af villaen med alle fag samlet i ét tilbud." },
+    ],
+    neighbours: ["hellerup", "gentofte", "oesterbro"],
+  },
+  {
+    slug: "gentofte",
+    name: "Gentofte",
+    postcodes: "2820",
+    teaser: "Klassiske villaer på store grunde, hvor husets alder og stil skal respekteres.",
+    sub: "Murer, tømrer og anlæg til Gentoftes klassiske villaer og store haver.",
+    intro:
+      "Gentofte er kommunens navngivende by og består af klassiske villaer fra 1900 til 1950'erne på store, grønne grunde, med Gentofte Sø og Ordrup som nabo. Mange huse har skiftet ejer og er ved at få en ny generation, som vil bevare det oprindelige og samtidig bo moderne. Det er opgaver, hvor vi får ro og tid til at gøre det grundigt.",
+    localHeading: "Klassiske villaer, der skal moderniseres med omtanke",
+    local: [
+      "I Gentofte findes mange gule og røde murstensvillaer med valmtag, karnapper og udhæng i træ. En del er bevaringsværdige, og i så fald stiller kommunen krav til facade og vinduer. Vi hjælper med at finde ud af, hvad der må ændres, før vi går i gang, så der ikke opstår overraskelser midtvejs.",
+      "Når et hus fra begyndelsen af 1900-tallet renoveres, støder man tit på gamle bjælkelag, kalkmørtel og skorstene med skader. Vi åbner med omtanke, dokumenterer det vi finder, og siger tydeligt, hvad der er med i prisen, og hvad der bliver tillæg.",
+      "Haverne her er store og modne, med bøgehække, gamle frugttræer og belægning, der ofte er sat for mange år siden. Vi reparerer, hvor det kan betale sig, og laver nyt, hvor det er tid til det.",
+    ],
+    services: [
+      { slug: "murerarbejde", angle: "Omfugning, kalkpuds og skorstensreparation på murstensvillaer fra 1900-1950." },
+      { slug: "tomrerarbejde", angle: "Vinduer, døre, karnapper og tagudhæng, som repareres eller laves, så de matcher huset." },
+      { slug: "havearbejde", angle: "Pleje og fornyelse af modne haver med bøgehæk, gamle træer og frugttræer." },
+      { slug: "belaegningsarbejde", angle: "Ny belægning, hvor gamle fliser og indkørsler har sat sig, med bedre fald og underbund." },
+      { slug: "totalentreprise", angle: "Samlet renovering af villa med bevaringsværdige detaljer og ét ansvar for hele forløbet." },
+    ],
+    neighbours: ["hellerup", "charlottenlund", "oesterbro"],
+  },
 ];
 
 export const getArea = (slug: string): Area | undefined => AREAS.find((a) => a.slug === slug);
