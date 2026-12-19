@@ -20,11 +20,11 @@ const ADDRESS = {
   addressCountry: "DK",
 } as const;
 
-// TODO: confirm exact coords from Google Business Profile
-const GEO = { "@type": "GeoCoordinates", latitude: 55.629, longitude: 12.64 } as const;
+// Coordinates from the Google Business Profile listing.
+const GEO = { "@type": "GeoCoordinates", latitude: 55.632921, longitude: 12.6482361 } as const;
 
-// TODO: add GBP + social URLs when provided
-const SAME_AS: string[] = [];
+// Google Business Profile (links the site <-> the GBP listing).
+const SAME_AS: string[] = ["https://maps.google.com/?cid=11745197987800095230"];
 
 export type ReviewInput = {
   author: string;

@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-import { Container, Heading, InfoBox, SafeImage } from "@/components/ui";
+import { Container, Heading, InfoBox } from "@/components/ui";
 import { QuoteModalForm } from "@/components/quote";
 import { kontaktCopy } from "@/lib/i18n/copy";
 import { getSiteSettings } from "@/lib/sanity/queries";
@@ -56,16 +56,27 @@ export async function KontaktForm() {
                 </li>
               ))}
             </ul>
-            {/* Fills the column gap under the cards — Figma #3049:154. */}
-            <div className="relative mt-3 min-h-[220px] flex-1 overflow-hidden rounded-2xl">
-              <SafeImage
-                src={KONTAKT_INFO.image.src}
-                alt={KONTAKT_INFO.image.alt}
-                fill
-                sizes="(min-width: 1280px) 400px, 100vw"
-                className="object-cover"
+            {/* Google Business Profile map — connects the site to the GBP listing
+                (trust signal for Google + directions/reviews for visitors). */}
+            <div className="relative mt-3 min-h-[260px] flex-1 overflow-hidden rounded-2xl border border-line">
+              <iframe
+                title="Grønt Land DK på Google Maps — Oberst Kochs Allé 21, 2770 Kastrup"
+                src="https://maps.google.com/maps?q=Gr%C3%B8nt%20Land%20DK%2C%20Oberst%20Kochs%20All%C3%A9%2021%2C%202770%20Kastrup&z=15&output=embed"
+                className="absolute inset-0 h-full w-full"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
             </div>
+            <a
+              href="https://maps.google.com/?cid=11745197987800095230"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-pine transition-colors hover:text-leaf"
+            >
+              Se os på Google Maps
+              <span aria-hidden>→</span>
+            </a>
           </div>
         </div>
       </Container>
