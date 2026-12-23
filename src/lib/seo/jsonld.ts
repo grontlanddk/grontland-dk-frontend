@@ -62,7 +62,9 @@ const logoObject = () => ({
 });
 
 export const localBusiness = (s: SiteSettings, reviews?: readonly ReviewInput[] | null) => {
-  // TODO: populate from real Google reviews
+  // NOTE: do NOT pass real reviews here. Google ignores (and can flag) a
+  // business marking up its own reviews as AggregateRating/Review on its own
+  // site. Show the Google rating as a visual badge instead (see GoogleRating).
   const rating = aggregateRating(reviews);
   return {
     "@context": "https://schema.org",
