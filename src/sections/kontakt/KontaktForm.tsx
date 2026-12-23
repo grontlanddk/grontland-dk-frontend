@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-import { Container, Heading, InfoBox } from "@/components/ui";
+import { Container, Heading, InfoBox, GoogleRating } from "@/components/ui";
 import { QuoteModalForm } from "@/components/quote";
 import { kontaktCopy } from "@/lib/i18n/copy";
 import { getSiteSettings } from "@/lib/sanity/queries";
@@ -56,6 +56,7 @@ export async function KontaktForm() {
                 </li>
               ))}
             </ul>
+            <GoogleRating className="mt-3 self-start" />
             {/* Google Business Profile map — connects the site to the GBP listing
                 (trust signal for Google + directions/reviews for visitors). */}
             <div className="relative mt-3 min-h-[260px] flex-1 overflow-hidden rounded-2xl border border-line">

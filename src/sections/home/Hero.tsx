@@ -1,5 +1,5 @@
 
-import { Container, Button, Heading, ImageCarousel, SafeImage } from "@/components/ui";
+import { Container, Button, Heading, ImageCarousel, SafeImage, GoogleRating } from "@/components/ui";
 import { OpenQuoteButton } from "@/components/quote";
 import { getProjects } from "@/lib/sanity/queries";
 import { homeCopy } from "@/lib/i18n/copy";
@@ -78,7 +78,7 @@ export async function Hero() {
           <p className="mb-9 max-w-[472px] border-l-2 border-pine/50 pl-5 font-light leading-[1.35] text-pine xl:text-[18px]">
             {HERO.sub}
           </p>
-          <div className="mb-12 flex flex-col gap-3 sm:flex-row">
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row">
             <OpenQuoteButton variant="black" size="md" className="min-w-[220px]">
               {HERO.ctaPrimary.label}
             </OpenQuoteButton>
@@ -86,6 +86,7 @@ export async function Hero() {
               {HERO.ctaSecondary.label}
             </Button>
           </div>
+          <GoogleRating className="mb-10" />
 
           {/* Auto image slider — vertical-flip (bottom→top) overlapping photo
               stack. firstPriority: on mobile the front card is the page's LCP
